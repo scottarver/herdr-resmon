@@ -1,0 +1,24 @@
+[package]
+name = "herdr-resmon"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.89"
+description = "Per-workspace CPU and memory in the herdr sidebar"
+license = "MIT"
+repository = "https://github.com/scottarver/herdr-resmon"
+readme = "README.md"
+keywords = ["herdr", "procfs", "monitoring", "terminal"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+libc = "0.2"
+serde_json = "1"
+
+[dev-dependencies]
+proptest = "1"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

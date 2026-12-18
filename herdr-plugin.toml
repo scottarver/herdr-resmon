@@ -1,0 +1,26 @@
+id = "resmon"
+name = "Space Resource Monitor"
+version = "0.2.0"
+min_herdr_version = "0.9.3"
+description = "Per-workspace CPU and memory in the sidebar ($res, $mem, $cpu tokens)."
+platforms = ["linux"]
+
+[[build]]
+command = ["cargo", "build", "--release", "--locked"]
+
+# Starts the sampler once herdr's socket is up. A second copy exits on the lock,
+# so the other triggers below are harmless.
+[[startup]]
+command = ["sh", "herdr-resmon.sh"]
+
+# Also start on the first new workspace: covers installing or linking into a server
+# that is already running, where [[startup]] does not fire.
+[[events]]
+on = "workspace.created"
+command = ["sh", "herdr-resmon.sh"]
+
+[[actions]]
+id = "start"
+title = "Start space resource monitor"
+contexts = ["workspace", "pane"]
+command = ["sh", "herdr-resmon.sh"]
